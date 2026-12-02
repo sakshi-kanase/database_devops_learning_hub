@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An educational guide to Database DevOps, CI/CD pipelines and Infrastructure as Code, with architecture, workflow, examples and learning resources.">
+  <meta name="theme-color" content="#101b35">
+  <title>Database DevOps Learning Hub | Group 2</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #101b35;
+      --navy-2: #172747;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #ecfdf5;
+      --amber: #a16207;
+      --amber-soft: #fffbeb;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --line: #dce4ef;
+      --surface: #ffffff;
+      --page: #f5f7fb;
+      --code: #101827;
+      --radius: 16px;
+      --shadow: 0 12px 34px rgba(15, 23, 42, .07);
+      --max: 1160px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--page);
+      line-height: 1.7;
+    }
+    a { color: var(--blue); }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 3px;
+    }
+    button { font: inherit; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px; z-index: 2000;
+      background: white; padding: .7rem 1rem; border-radius: 8px;
+    }
+    .skip-link:focus { left: 12px; }
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(16, 27, 53, .96); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .nav-wrap {
+      max-width: var(--max); margin: auto; padding: .8rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .brand { color: white; text-decoration: none; font-weight: 800; letter-spacing: .02em; }
+    .brand span { color: #7dd3fc; }
+    .menu-toggle {
+      display: none; border: 1px solid #52617b; color: white; background: transparent;
+      border-radius: 9px; padding: .45rem .7rem; cursor: pointer;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: .95rem; align-items: center; }
+    .nav-links a { color: #dbeafe; text-decoration: none; font-size: .88rem; font-weight: 600; }
+    .nav-links a:hover { color: #7dd3fc; }
+    .hero {
+      color: white; text-align: center; padding: 5rem 1.25rem 4.5rem;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(37,99,235,.38), transparent 32%),
+        radial-gradient(circle at 85% 80%, rgba(13,148,136,.23), transparent 28%),
+        linear-gradient(135deg, #101b35, #1c3769);
+    }
+    .hero-inner { max-width: 900px; margin: auto; }
+    .eyebrow {
+      display: inline-flex; border: 1px solid rgba(147,197,253,.45);
+      background: rgba(59,130,246,.15); color: #bfdbfe;
+      padding: .35rem .85rem; border-radius: 999px; font-size: .82rem; font-weight: 700;
+    }
+    h1 { margin: 1.1rem 0 .9rem; font-size: clamp(2rem, 5vw, 3.35rem); line-height: 1.13; letter-spacing: -.035em; }
+    .hero p { color: #dbeafe; max-width: 760px; margin: 0 auto 1.7rem; font-size: 1.08rem; }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .8rem; }
+    .button {
+      display: inline-flex; justify-content: center; align-items: center; gap: .45rem;
+      padding: .72rem 1.05rem; border-radius: 10px; border: 1px solid transparent;
+      font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .15s, background .15s;
+    }
+    .button:hover { transform: translateY(-1px); }
+    .button-primary { background: var(--blue); color: white; }
+    .button-light { background: white; color: var(--navy); }
+    .button-outline { border-color: #64748b; color: white; background: transparent; }
+    main { max-width: var(--max); margin: auto; padding: 2.6rem 1.25rem; }
+    section { margin: 0 0 3.4rem; }
+    .section-kicker { color: var(--blue); font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; }
+    h2 { color: var(--navy); font-size: clamp(1.55rem, 3vw, 2rem); line-height: 1.25; margin: .25rem 0 .55rem; }
+    .section-intro { color: var(--muted); max-width: 850px; margin: 0 0 1.35rem; }
+    h3 { color: var(--navy); margin: .15rem 0 .55rem; line-height: 1.35; }
+    p { margin-top: .45rem; }
+    .grid { display: grid; gap: 1.1rem; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 1.35rem; box-shadow: var(--shadow);
+    }
+    .card p, .card li { color: #40516a; font-size: .96rem; }
+    .card ul, .card ol { padding-left: 1.25rem; margin-bottom: .2rem; }
+    .tag {
+      display: inline-block; border-radius: 7px; padding: .2rem .55rem; margin-bottom: .65rem;
+      font-size: .74rem; font-weight: 800; letter-spacing: .02em;
+    }
+    .tag-blue { color: #1d4ed8; background: #dbeafe; }
+    .tag-green { color: #047857; background: #d1fae5; }
+    .tag-amber { color: #92400e; background: #fef3c7; }
+    .callout {
+      border-left: 4px solid var(--blue); background: var(--blue-soft);
+      border-radius: 0 12px 12px 0; padding: 1rem 1.15rem; color: #1e3a8a;
+    }
+    .table-scroll { overflow-x: auto; background: white; border: 1px solid var(--line); border-radius: 13px; }
+    table { width: 100%; border-collapse: collapse; min-width: 650px; }
+    th, td { text-align: left; padding: .85rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #edf2f8; color: var(--navy); font-size: .88rem; }
+    td { font-size: .93rem; color: #40516a; }
+    tr:last-child td { border-bottom: 0; }
+    .diagram {
+      overflow-x: auto; background: white; border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow);
+    }
+    .diagram svg { display: block; width: 100%; min-width: 760px; height: auto; }
+    .caption { color: var(--muted); text-align: center; font-size: .85rem; margin: .8rem 0 0; }
+    .workflow-controls { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1rem 0; }
+    .step-button, .tab-button {
+      border: 1px solid var(--line); border-radius: 9px; padding: .58rem .8rem;
+      background: white; color: var(--ink); font-weight: 700; cursor: pointer;
+    }
+    .step-button[aria-pressed="true"], .tab-button[aria-selected="true"] {
+      background: var(--blue); border-color: var(--blue); color: white;
+    }
+    .step-panel { background: white; border: 1px solid var(--line); border-left: 5px solid var(--blue); border-radius: 12px; padding: 1.25rem; min-height: 150px; }
+    .code-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 0; }
+    pre {
+      margin: 0; padding: 1.2rem; overflow-x: auto; background: var(--code); color: #e5edf8;
+      border-radius: 0 12px 12px 12px; font: .86rem/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
+      tab-size: 2;
+    }
+    .code-note { color: var(--muted); font-size: .88rem; margin: .7rem 0 0; }
+    .case-study { background: linear-gradient(120deg, #eff6ff, #f8fafc); border: 1px solid #bfdbfe; border-radius: var(--radius); padding: 1.5rem; }
+    .case-study strong { color: var(--navy); }
+    .source-link { overflow-wrap: anywhere; }
+    .quiz-question { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+    .quiz-question:last-child { border-bottom: 0; }
+    .quiz-options { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .7rem; }
+    .quiz-option { border: 1px solid var(--line); border-radius: 8px; padding: .55rem .8rem; background: #f8fafc; cursor: pointer; }
+    .quiz-option[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); }
+    .quiz-feedback { margin-top: .55rem; font-size: .9rem; font-weight: 650; }
+    .form-grid { display: grid; gap: .85rem; }
+    label { display: block; color: var(--navy); font-weight: 700; font-size: .9rem; margin-bottom: .25rem; }
+    input, textarea, select {
+      width: 100%; border: 1px solid #cbd5e1; border-radius: 9px; padding: .7rem .8rem;
+      font: inherit; background: white; color: var(--ink);
+    }
+    textarea { min-height: 105px; resize: vertical; }
+    .form-status { color: var(--teal); font-weight: 700; min-height: 1.5rem; }
+    .share-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .9rem; }
+    .footer { background: var(--navy); color: #cbd5e1; text-align: center; padding: 2rem 1.25rem; }
+    .footer strong { color: white; }
+    .small { font-size: .85rem; color: var(--muted); }
+    @media (max-width: 900px) {
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+      .nav-links { gap: .65rem; }
+    }
+    @media (max-width: 700px) {
+      .menu-toggle { display: inline-flex; }
+      .nav-wrap { flex-wrap: wrap; }
+      .nav-links { display: none; width: 100%; flex-direction: column; align-items: flex-start; padding: .5rem 0 .3rem; }
+      .nav-links.open { display: flex; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .hero { padding: 3.7rem 1.1rem; }
+      main { padding: 2rem 1rem; }
+      .card { padding: 1.1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">DB DevOps <span>Learning Hub</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#intro">Introduction</a>
+        <a href="#objectives">Objectives</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#examples">Code examples</a>
+        <a href="#industry">Industry use case</a>
+        <a href="#tools">Tools</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#references">References</a>
+      </div>
+    </nav>
+  </header>
+
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <span class="eyebrow">Digital Learning Resource</span>
+      <h1>Database DevOps, CI/CD Pipelines &amp; Infrastructure as Code</h1>
+      <p>A beginner-friendly technical guide to managing database changes, automating software delivery and provisioning consistent infrastructure.</p>
+      <div class="hero-actions">
+        <a class="button button-light" href="#architecture">Explore the architecture</a>
+        <a class="button button-outline" href="#examples">View code examples</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="intro">
+      <div class="section-kicker">01 · Core foundations</div>
+      <h2>Introduction to the technologies</h2>
+      <p class="section-intro">Modern applications depend on reliable databases, repeatable deployments and consistent infrastructure. These practices work together to reduce manual effort, improve traceability and make releases more predictable.</p>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="tag tag-blue">Database DevOps</span>
+          <h3>Controlled database changes</h3>
+          <p>Database DevOps applies version control, automation and testing to database development and delivery. Schema changes are stored as migration scripts, reviewed and tested before they are applied to an environment.</p>
+          <ul><li>Track schema changes over time.</li><li>Review and test migrations.</li><li>Maintain an auditable change history.</li></ul>
+        </article>
+        <article class="card">
+          <span class="tag tag-green">CI/CD</span>
+          <h3>Automated software delivery</h3>
+          <p>Continuous Integration (CI) automatically builds and tests changes. Continuous Delivery keeps a validated release ready for deployment, often with a production approval step. Continuous Deployment automatically releases every change that passes the required checks.</p>
+          <ul><li>Automated builds and tests.</li><li>Repeatable release workflows.</li><li>Faster feedback to developers.</li></ul>
+        </article>
+        <article class="card">
+          <span class="tag tag-amber">Infrastructure as Code</span>
+          <h3>Infrastructure defined in files</h3>
+          <p>IaC manages infrastructure using machine-readable configuration files rather than relying only on manual console operations. Tools such as Terraform describe resources and help teams review planned changes before applying them.</p>
+          <ul><li>Consistent environments.</li><li>Reviewable infrastructure changes.</li><li>Repeatable provisioning.</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="objectives">
+      <div class="section-kicker">02 · Learning path</div>
+      <h2>Learning objectives</h2>
+      <p class="section-intro">After exploring this resource, a learner should be able to:</p>
+      <div class="card">
+        <ol>
+          <li>Explain Database DevOps, CI/CD and Infrastructure as Code in simple terms.</li>
+          <li>Describe how Git, a CI/CD platform, a database migration tool and an IaC tool fit into one delivery workflow.</li>
+          <li>Identify the purpose of Liquibase or Flyway, GitHub Actions and Terraform.</li>
+          <li>Explain why database migrations need testing, review, backups and a recovery plan.</li>
+          <li>Recognise the benefits and limitations of automating database and infrastructure delivery.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-kicker">03 · Traditional and modern approach</div>
+      <h2>Why do teams use these practices?</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Area</th><th>Mostly manual approach</th><th>Automated, version-controlled approach</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Database changes</strong></td><td>Scripts may be run manually, making review and repeatability harder.</td><td>Migration scripts are versioned, reviewed and tested before deployment.</td></tr>
+            <tr><td><strong>Application releases</strong></td><td>Build, test and release steps may vary between team members.</td><td>CI/CD pipelines run defined steps consistently.</td></tr>
+            <tr><td><strong>Infrastructure</strong></td><td>Resources may be configured differently in each environment.</td><td>IaC files describe infrastructure and make changes reviewable and repeatable.</td></tr>
+            <tr><td><strong>Auditability</strong></td><td>Change history may be spread across tickets and manual notes.</td><td>Commits, reviews and pipeline logs provide a traceable record.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="section-kicker">04 · System blueprint</div>
+      <h2>Unified architecture diagram</h2>
+      <p class="section-intro">The diagram shows a typical workflow. Application code, database migration files and infrastructure configuration are stored in version control. Automated checks run before controlled deployment to the target environment.</p>
+      <div class="diagram">
+        <svg viewBox="0 0 1040 420" role="img" aria-labelledby="diagramTitle diagramDesc" xmlns="http://www.w3.org/2000/svg">
+          <title id="diagramTitle">Database DevOps, CI/CD and Infrastructure as Code architecture</title>
+          <desc id="diagramDesc">A flow from Git repository to continuous integration checks, approval and deployment, with Terraform provisioning infrastructure and Liquibase or Flyway applying database migrations. Monitoring provides feedback.</desc>
+          <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker>
+          </defs>
+          <rect x="12" y="12" width="1016" height="396" rx="18" fill="#f8fafc" stroke="#dbe4ef"/>
+          <g font-family="Arial, sans-serif" text-anchor="middle">
+            <rect x="35" y="90" width="190" height="210" rx="12" fill="#172747"/>
+            <text x="130" y="122" fill="#93c5fd" font-size="16" font-weight="bold">1. VERSION CONTROL</text>
+            <text x="130" y="145" fill="#fff" font-size="13">Git / GitHub</text>
+            <rect x="55" y="165" width="150" height="34" rx="6" fill="#334155"/><text x="130" y="187" fill="#fff" font-size="13">Application code</text>
+            <rect x="55" y="211" width="150" height="34" rx="6" fill="#334155"/><text x="130" y="233" fill="#a7f3d0" font-size="13">DB migrations</text>
+            <rect x="55" y="257" width="150" height="28" rx="6" fill="#334155"/><text x="130" y="276" fill="#fde68a" font-size="13">IaC files</text>
+
+            <rect x="285" y="90" width="190" height="210" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+            <text x="380" y="122" fill="#1d4ed8" font-size="16" font-weight="bold">2. CI CHECKS</text>
+            <text x="380" y="145" fill="#475569" font-size="13">GitHub Actions / Jenkins</text>
+            <rect x="305" y="165" width="150" height="34" rx="6" fill="#fff" stroke="#bfdbfe"/><text x="380" y="187" fill="#1e293b" font-size="13">Build &amp; unit tests</text>
+            <rect x="305" y="211" width="150" height="34" rx="6" fill="#fff" stroke="#bfdbfe"/><text x="380" y="233" fill="#1e293b" font-size="13">SQL validation</text>
+            <rect x="305" y="257" width="150" height="28" rx="6" fill="#fff" stroke="#bfdbfe"/><text x="380" y="276" fill="#1e293b" font-size="13">Terraform plan</text>
+
+            <rect x="535" y="90" width="190" height="210" rx="12" fill="#fffbeb" stroke="#fbbf24" stroke-width="2"/>
+            <text x="630" y="122" fill="#92400e" font-size="16" font-weight="bold">3. REVIEW / APPROVAL</text>
+            <text x="630" y="145" fill="#475569" font-size="13">Checks and policy gates</text>
+            <rect x="555" y="174" width="150" height="38" rx="6" fill="#fff" stroke="#fcd34d"/><text x="630" y="198" fill="#1e293b" font-size="13">Review pipeline results</text>
+            <rect x="555" y="230" width="150" height="38" rx="6" fill="#fff" stroke="#fcd34d"/><text x="630" y="254" fill="#1e293b" font-size="13">Approve release</text>
+
+            <rect x="785" y="90" width="220" height="210" rx="12" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+            <text x="895" y="122" fill="#047857" font-size="16" font-weight="bold">4. DEPLOYMENT</text>
+            <text x="895" y="145" fill="#475569" font-size="13">Target environment</text>
+            <rect x="805" y="165" width="180" height="34" rx="6" fill="#fff" stroke="#a7f3d0"/><text x="895" y="187" fill="#1e293b" font-size="13">Terraform: infrastructure</text>
+            <rect x="805" y="211" width="180" height="34" rx="6" fill="#fff" stroke="#a7f3d0"/><text x="895" y="233" fill="#1e293b" font-size="13">Flyway / Liquibase: schema</text>
+            <rect x="805" y="257" width="180" height="28" rx="6" fill="#fff" stroke="#a7f3d0"/><text x="895" y="276" fill="#1e293b" font-size="13">Application release</text>
+          </g>
+          <g stroke="#64748b" stroke-width="3" fill="none" marker-end="url(#arrow)">
+            <path d="M225 195 H278"/><path d="M475 195 H528"/><path d="M725 195 H778"/>
+            <path d="M895 305 V350 H130 V307"/>
+          </g>
+          <text x="520" y="378" fill="#475569" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold">5. MONITORING, LOGGING AND FEEDBACK</text>
+        </svg>
+        <p class="caption">Figure 1. Conceptual architecture of an automated application, database and infrastructure delivery process.</p>
+      </div>
+      <div class="callout" style="margin-top:1rem"><strong>Important distinction:</strong> Terraform provisions and manages infrastructure. Liquibase or Flyway manages database schema migrations. They solve different problems and should be shown as separate responsibilities in the pipeline.</div>
+    </section>
+
+    <section id="workflow">
+      <div class="section-kicker">05 · Execution flow</div>
+      <h2>How does the workflow operate?</h2>
+      <p class="section-intro">Select each stage to see what happens as a change moves from a developer's computer to a target environment.</p>
+      <div class="workflow-controls" id="workflowControls" aria-label="Workflow stages">
+        <button class="step-button" type="button" data-step="0" aria-pressed="true">1. Commit</button>
+        <button class="step-button" type="button" data-step="1" aria-pressed="false">2. CI checks</button>
+        <button class="step-button" type="button" data-step="2" aria-pressed="false">3. Plan</button>
+        <button class="step-button" type="button" data-step="3" aria-pressed="false">4. Staging</button>
+        <button class="step-button" type="button" data-step="4" aria-pressed="false">5. Release</button>
+        <button class="step-button" type="button" data-step="5" aria-pressed="false">6. Monitor</button>
+      </div>
+      <div class="step-panel" id="stepPanel" aria-live="polite">
+        <h3>Stage 1: Commit and push</h3>
+        <p>Developers commit application code, database migration files and infrastructure configuration to a shared Git repository. A pull request allows the team to review the proposed change.</p>
+        <p><strong>Typical tools:</strong> Git, GitHub or GitLab.</p>
+      </div>
+    </section>
+
+    <section id="examples">
+      <div class="section-kicker">06 · Practical implementation</div>
+      <h2>Code examples and key components</h2>
+      <p class="section-intro">These simplified examples demonstrate the purpose of each tool. They are educational examples, not complete production deployment configurations. Adapt database types, credentials, environment names and approval policies to your own system.</p>
+      <div class="code-tabs" role="tablist" aria-label="Code examples">
+        <button class="tab-button" id="tab-sql" role="tab" aria-selected="true" aria-controls="codePanel" data-code="sql">Database migration</button>
+        <button class="tab-button" id="tab-ci" role="tab" aria-selected="false" aria-controls="codePanel" data-code="ci">GitHub Actions</button>
+        <button class="tab-button" id="tab-tf" role="tab" aria-selected="false" aria-controls="codePanel" data-code="tf">Terraform</button>
+      </div>
+      <div id="codePanel" role="tabpanel" aria-labelledby="tab-sql">
+        <pre><code id="codeDisplay">-- Liquibase formatted SQL
+--changeset learning-hub:001-add-customer-status
+
+ALTER TABLE customers
+ADD COLUMN account_status VARCHAR(20) NOT NULL
+DEFAULT 'ACTIVE';
+
+CREATE INDEX idx_customers_account_status
+ON customers(account_status);
+
+-- Example rollback:
+-- Review data and application compatibility before rollback.
+--rollback ALTER TABLE customers DROP COLUMN account_status;</code></pre>
+      </div>
+      <p class="code-note" id="codeExplanation">Liquibase tracks the changeset and records which changes have been applied. A destructive rollback can remove data, so it must be assessed and tested before use.</p>
+    </section>
+
+    <section id="industry">
+      <div class="section-kicker">07 · Industry application</div>
+      <h2>Industry use case: Banking application delivery</h2>
+      <div class="case-study">
+        <p><strong>Scenario:</strong> An international banking technology team needs to release a change to a customer-account application, including a new database field and an update to the application service.</p>
+        <p><strong>How the practices help:</strong></p>
+        <ol>
+          <li><strong>Database DevOps:</strong> The database schema change is written as a versioned migration and reviewed alongside the application change.</li>
+          <li><strong>CI:</strong> A pipeline runs application tests and migration validation against a test database.</li>
+          <li><strong>IaC:</strong> Infrastructure configuration describes the required compute, network and database resources. A plan is reviewed before changes are applied.</li>
+          <li><strong>Controlled release:</strong> The team validates the change in staging, checks backward compatibility, obtains production approval where required and deploys in a planned sequence.</li>
+          <li><strong>Monitoring and recovery:</strong> The team monitors application and database health and follows a tested recovery or forward-fix plan if problems occur.</li>
+        </ol>
+        <p><strong>Why this is relevant:</strong> Banking systems handle critical customer and transaction data. Traceability, access control, testing, change approval, backup and recovery planning are essential operational practices.</p>
+        <p class="small"><strong>Academic note:</strong> This workflow illustrates standard enterprise banking delivery patterns documented in industry engineering references (Humble &amp; Farley, 2010; Morris, 2020).</p>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="section-kicker">08 · Technology ecosystem</div>
+      <h2>Relevant tools and platforms</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Category</th><th>Examples</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Version control</strong></td><td>Git, GitHub, GitLab</td><td>Track source code, migration files and infrastructure configuration.</td></tr>
+            <tr><td><strong>Database DevOps</strong></td><td>Liquibase, Flyway</td><td>Version, validate and apply database schema migrations.</td></tr>
+            <tr><td><strong>CI/CD</strong></td><td>GitHub Actions, Jenkins</td><td>Automate build, test, validation and deployment tasks.</td></tr>
+            <tr><td><strong>Infrastructure as Code</strong></td><td>Terraform, AWS CloudFormation</td><td>Define and provision infrastructure through configuration.</td></tr>
+            <tr><td><strong>Containers</strong></td><td>Docker, Kubernetes</td><td>Package applications and manage containerised workloads.</td></tr>
+            <tr><td><strong>Monitoring</strong></td><td>Prometheus, Grafana</td><td>Collect and visualise operational metrics and system health.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="evaluation">
+      <div class="section-kicker">09 · Critical evaluation</div>
+      <h2>Advantages, limitations and future scope</h2>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="tag tag-green">Advantages</span>
+          <h3>Benefits</h3>
+          <ul>
+            <li>Repeatable and traceable changes.</li>
+            <li>Earlier feedback through automated tests.</li>
+            <li>More consistent infrastructure.</li>
+            <li>Improved collaboration between development and operations teams.</li>
+            <li>Clearer audit trail for changes.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag tag-amber">Limitations</span>
+          <h3>Challenges</h3>
+          <ul>
+            <li>Initial setup and learning effort.</li>
+            <li>Database changes can be difficult to reverse safely.</li>
+            <li>Secrets and permissions need careful management.</li>
+            <li>Incorrect automation can repeat mistakes quickly.</li>
+            <li>IaC state and environment drift require controls.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag tag-blue">Future scope</span>
+          <h3>Emerging practices</h3>
+          <ul>
+            <li>GitOps-based deployment workflows.</li>
+            <li>Policy as Code for automated governance.</li>
+            <li>Improved software supply-chain security.</li>
+            <li>AI-assisted anomaly detection and operations.</li>
+            <li>More automated database performance and migration checks.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <div class="section-kicker">10 · Knowledge check</div>
+      <h2>Interactive viva self-check</h2>
+      <p class="section-intro">Select an answer to test your understanding before the viva.</p>
+      <div class="card" id="quizCard">
+        <div class="quiz-question" data-answer="1" data-explanation="Database migration tools track and apply versioned database schema changes.">
+          <h3>1. Which tools are used to manage database schema migrations?</h3>
+          <div class="quiz-options"><button class="quiz-option" type="button" data-option="0">Docker and Kubernetes</button><button class="quiz-option" type="button" data-option="1">Liquibase and Flyway</button><button class="quiz-option" type="button" data-option="2">HTML and CSS</button></div>
+          <p class="quiz-feedback" aria-live="polite"></p>
+        </div>
+        <div class="quiz-question" data-answer="2" data-explanation="CI automatically builds and tests changes so developers receive feedback early.">
+          <h3>2. What is the main purpose of Continuous Integration?</h3>
+          <div class="quiz-options"><button class="quiz-option" type="button" data-option="0">Manually configure servers</button><button class="quiz-option" type="button" data-option="1">Replace the database</button><button class="quiz-option" type="button" data-option="2">Automatically build and test changes</button></div>
+          <p class="quiz-feedback" aria-live="polite"></p>
+        </div>
+        <div class="quiz-question" data-answer="0" data-explanation="Terraform is an Infrastructure as Code tool that describes and manages infrastructure resources.">
+          <h3>3. Which tool is commonly used for Infrastructure as Code?</h3>
+          <div class="quiz-options"><button class="quiz-option" type="button" data-option="0">Terraform</button><button class="quiz-option" type="button" data-option="1">Flyway</button><button class="quiz-option" type="button" data-option="2">Postman</button></div>
+          <p class="quiz-feedback" aria-live="polite"></p>
+        </div>
+        <div class="quiz-question" data-answer="1" data-explanation="Terraform plan previews proposed infrastructure changes before they are applied.">
+          <h3>4. What does terraform plan do?</h3>
+          <div class="quiz-options"><button class="quiz-option" type="button" data-option="0">Deletes all resources</button><button class="quiz-option" type="button" data-option="1">Previews proposed infrastructure changes</button><button class="quiz-option" type="button" data-option="2">Runs SQL migrations</button></div>
+          <p class="quiz-feedback" aria-live="polite"></p>
+        </div>
+        <div class="quiz-question" data-answer="2" data-explanation="A rollback or recovery plan must be tested because some database changes are destructive or difficult to reverse.">
+          <h3>5. Why should database rollback plans be tested?</h3>
+          <div class="quiz-options"><button class="quiz-option" type="button" data-option="0">To make deployments slower</button><button class="quiz-option" type="button" data-option="1">To avoid version control</button><button class="quiz-option" type="button" data-option="2">To reduce recovery risk and potential data loss</button></div>
+          <p class="quiz-feedback" aria-live="polite"></p>
+        </div>
+        <p id="quizScore" class="form-status" aria-live="polite">Score: 0 / 5 answered correctly.</p>
+      </div>
+    </section>
+
+    <section id="references">
+      <div class="section-kicker">11 · Further learning</div>
+      <h2>References and learning resources</h2>
+      <p class="section-intro">Official documentation and foundational texts used in preparing this digital learning resource:</p>
+      <div class="card">
+        <ol>
+          <li><a class="source-link" href="https://docs.github.com/en/actions" target="_blank" rel="noopener noreferrer">GitHub Actions documentation</a> — workflows, jobs, steps and secrets.</li>
+          <li><a class="source-link" href="https://developer.hashicorp.com/terraform/docs" target="_blank" rel="noopener noreferrer">HashiCorp Terraform documentation</a> — configuration, plan and apply workflow.</li>
+          <li><a class="source-link" href="https://docs.liquibase.com/" target="_blank" rel="noopener noreferrer">Liquibase documentation</a> — changesets, update and rollback concepts.</li>
+          <li><a class="source-link" href="https://documentation.red-gate.com/flyway" target="_blank" rel="noopener noreferrer">Flyway documentation</a> — database migration concepts.</li>
+          <li><a class="source-link" href="https://docs.docker.com/" target="_blank" rel="noopener noreferrer">Docker documentation</a> — container fundamentals.</li>
+          <li><a class="source-link" href="https://www.postgresql.org/docs/" target="_blank" rel="noopener noreferrer">PostgreSQL documentation</a> — SQL and database reference.</li>
+          <li>Humble, J. and Farley, D. (2010). <em>Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment Automation.</em> Addison-Wesley.</li>
+          <li>Morris, K. (2020). <em>Infrastructure as Code: Dynamic Systems for the Cloud Age</em> (2nd ed.). O'Reilly Media.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>Database DevOps Learning Hub</strong></p>
+    <p> Digital Learning Resource</p>
+    <p class="small" style="color:#aebbd0">Educational content prepared for academic learning. Tool behaviour and configuration should always be checked against official documentation.</p>
+  </footer>
+
+  <script>
+    "use strict";
+
+    // Mobile navigation
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      navLinks.classList.toggle("open", !isOpen);
+    });
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Interactive workflow
+    const workflowSteps = [
+      {
+        title: "Stage 1: Commit and push",
+        description: "Developers commit application code, database migration files and infrastructure configuration to a shared Git repository. A pull request allows the team to review the proposed change.",
+        tools: "Git, GitHub or GitLab"
+      },
+      {
+        title: "Stage 2: Continuous Integration checks",
+        description: "A push or pull request triggers automated checks. The pipeline can run application tests, code quality checks and database migration validation against a temporary or test database.",
+        tools: "GitHub Actions, Jenkins, application test tools and database migration tools"
+      },
+      {
+        title: "Stage 3: Infrastructure plan and review",
+        description: "Terraform validates configuration and creates a plan showing proposed infrastructure changes. The team reviews the plan before any infrastructure is changed.",
+        tools: "Terraform validate and terraform plan"
+      },
+      {
+        title: "Stage 4: Staging validation",
+        description: "The application and database migration are deployed to a staging environment. The team checks compatibility, application behaviour, migration results and operational readiness.",
+        tools: "Staging environment, Liquibase or Flyway, automated tests"
+      },
+      {
+        title: "Stage 5: Controlled production release",
+        description: "After required checks and approvals, the release is deployed using the organisation's release strategy. Database changes must be sequenced so old and new application versions remain compatible where needed.",
+        tools: "CI/CD platform, deployment tooling and database migration tooling"
+      },
+      {
+        title: "Stage 6: Monitoring and recovery",
+        description: "The team monitors application errors, database performance and infrastructure health. If a release causes a problem, the team follows a tested recovery plan; a database rollback is not always safe or possible.",
+        tools: "Logs, metrics, alerts, backups and documented recovery procedures"
+      }
+    ];
+    const stepPanel = document.getElementById("stepPanel");
+    document.querySelectorAll(".step-button").forEach(button => {
+      button.addEventListener("click", () => {
+        const index = Number(button.dataset.step);
+        document.querySelectorAll(".step-button").forEach(item => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        const step = workflowSteps[index];
+        stepPanel.innerHTML = `<h3>${step.title}</h3><p>${step.description}</p><p><strong>Typical tools:</strong> ${step.tools}</p>`;
+      });
+    });
+
+    // Code examples. These snippets are educational and use placeholders, not real credentials.
+    const snippets = {
+      sql: {
+        label: "tab-sql",
+        explanation: "Liquibase tracks the changeset and records which changes have been applied. A destructive rollback can remove data, so it must be assessed and tested before use.",
+        code: `--liquibase formatted sql
+--changeset learning-hub:001-add-customer-status
+
+ALTER TABLE customers
+ADD COLUMN account_status VARCHAR(20) NOT NULL
+DEFAULT 'ACTIVE';
+
+CREATE INDEX idx_customers_account_status
+ON customers(account_status);
+
+-- Example rollback:
+-- Review data and application compatibility first.
+--rollback ALTER TABLE customers DROP COLUMN account_status;`
+      },
+      ci: {
+        label: "tab-ci",
+        explanation: "This workflow demonstrates a basic CI job. Production deployment and infrastructure apply should be handled in a separate protected job with environment approvals and appropriate permissions.",
+        code: `name: application-ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      # Example only: run migration validation against
+      # a disposable test database in a real project.
+      # Never place database credentials in this file.`
+      },
+      tf: {
+        label: "tab-tf",
+        explanation: "This is a simplified Terraform example. Real deployments should pin provider versions, use variables, protect remote state, review plans and avoid hard-coding production-specific identifiers.",
+        code: `terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = var.aws_region
+}
+
+variable "aws_region" {
+  type    = string
+  default = "ap-south-1"
+}
+
+# Educational example only.
+# Add environment-specific settings,
+# networking, access controls and secrets management
+# before using a real database resource.`
+      }
+    };
+    const codeDisplay = document.getElementById("codeDisplay");
+    const codeExplanation = document.getElementById("codeExplanation");
+    document.querySelectorAll(".tab-button").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".tab-button").forEach(tab => tab.setAttribute("aria-selected", String(tab === button)));
+        const snippet = snippets[button.dataset.code];
+        codeDisplay.textContent = snippet.code;
+        codeExplanation.textContent = snippet.explanation;
+        document.getElementById("codePanel").setAttribute("aria-labelledby", button.id);
+      });
+    });
+
+    // Quiz with explanation and one score per question
+    const answered = new Map();
+    document.querySelectorAll(".quiz-question").forEach(question => {
+      const correct = Number(question.dataset.answer);
+      const feedback = question.querySelector(".quiz-feedback");
+      question.querySelectorAll(".quiz-option").forEach(option => {
+        option.addEventListener("click", () => {
+          const selected = Number(option.dataset.option);
+          question.querySelectorAll(".quiz-option").forEach(item => {
+            item.setAttribute("aria-pressed", String(item === option));
+          });
+          const isCorrect = selected === correct;
+          answered.set(question, isCorrect);
+          feedback.textContent = `${isCorrect ? "Correct." : "Not quite."} ${question.dataset.explanation}`;
+          feedback.style.color = isCorrect ? "#047857" : "#b45309";
+          const score = [...answered.values()].filter(Boolean).length;
+          document.getElementById("quizScore").textContent = `Score: ${score} / 5 answered correctly.`;
+        });
+      });
+    });
+
+    // Helpful counter
+    const helpfulCountEl = document.getElementById("helpfulCount");
+    let helpfulCount = Number(localStorage.getItem("db_devops_helpful") || "24");
+    helpfulCountEl.textContent = String(helpfulCount);
+    document.getElementById("helpfulButton").addEventListener("click", () => {
+      helpfulCount += 1;
+      localStorage.setItem("db_devops_helpful", String(helpfulCount));
+      helpfulCountEl.textContent = String(helpfulCount);
+    });
+  </script>
+</body>
+</html>
